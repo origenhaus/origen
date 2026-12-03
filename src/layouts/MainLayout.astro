@@ -21,12 +21,26 @@ const {
   <head>
     <meta charset="UTF-8" />
 
-    <!-- Google Tag Manager -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M454JS83" is:inline></script>
+    <!-- Google Tag Manager (diferido: se carga con la primera interacción o 3,5 s después del load, para no bloquear la carga) -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      (function () {
+        var loaded = false;
+        var events = ["scroll", "pointerdown", "touchstart", "mousemove", "keydown"];
+        function loadGTM() {
+          if (loaded) return;
+          loaded = true;
+          events.forEach(function (e) { window.removeEventListener(e, loadGTM, { passive: true }); });
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-M454JS83";
+          document.head.appendChild(s);
+        }
+        events.forEach(function (e) { window.addEventListener(e, loadGTM, { passive: true }); });
+        window.addEventListener("load", function () { setTimeout(loadGTM, 3500); });
+      })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
