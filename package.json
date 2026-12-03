@@ -10,9 +10,13 @@
     "check": "astro check"
   },
   "dependencies": {
-    "astro": "latest"
+    "astro": "^7.3.3"
   },
   "engines": {
     "node": ">=18.17.0"
+  },
+  "devDependencies": {
+    "astro-compress": "2.4.3",
+    "html-minifier-next": "^8.5.3"
   }
 }

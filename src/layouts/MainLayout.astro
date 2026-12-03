@@ -3,6 +3,12 @@ import Loader from "../components/Loader.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Cursor from "../components/Cursor.astro";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+// Versión por contenido: permite caché larga en Vercel sin servir archivos viejos tras un cambio
+const asset = (p) => p + "?v=" + createHash("md5").update(readFileSync(join(process.cwd(), "public", p))).digest("hex").slice(0, 8);
 
 const {
   title = "Origen.haus — Aquí es donde todo empieza",
@@ -25,9 +31,12 @@ const {
     <link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="/img/favicon/manifest.webmanifest" />
 
-    <link rel="stylesheet" href="/css/loader.min.css" />
-    <link rel="stylesheet" href="/css/plugins.min.css" />
-    <link rel="stylesheet" href="/css/main.min.css" />
+    <link rel="preload" href="/fonts/google/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href={asset("/css/loader.min.css")} />
+    <link rel="stylesheet" href={asset("/css/plugins.min.css")} />
+    <link rel="stylesheet" href={asset("/css/main.min.css")} />
+    <!-- Los atributos width/height solo reservan proporción; el tamaño lo sigue mandando el CSS del tema -->
+    <style is:global>:where(img[width][height]){width:auto;height:auto}</style>
 
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FDAC0B" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f0f" />
@@ -45,7 +54,7 @@ const {
     <Footer />
     <Cursor />
 
-<script src="/js/libs.min.js" is:inline></script>
-<script src="/js/app.min.js" is:inline></script>
+<script src={asset("/js/libs.min.js")} is:inline></script>
+<script src={asset("/js/app.min.js")} is:inline></script>
   </body>
 </html>
